@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 
 class TransactionController extends Controller
 {
+
     public function history(Request $request) 
     {
         try {
@@ -30,7 +31,11 @@ class TransactionController extends Controller
             }
 
             if ($request->has('payment') && $request->payment != '') {
-                $query->where('payment_status', $request->payment);
+                if ($request->payment == 'unpaid_partial') {
+                    $query->whereIn('payment_status', ['unpaid', 'partial']);
+                } else {
+                    $query->where('payment_status', $request->payment);
+                }
             }
 
             if ($request->has('cari') && $request->cari != '') {
